@@ -13,6 +13,7 @@ Ensure you use versions that work together!
 
 | `expo` | `@daily-co/react-native-webrtc` | `@config-plugins/react-native-webrtc` | `@daily-co/react-native-daily-js` | `@daily-co/config-plugin-rn-daily-js` |
 |--------|---------------------------------|---------------------------------------|-----------------------------------|---------------------------------------|
+| 58.x   | 155.0.1-daily.1                 | -                                     | 0.90.0                            | 0.0.14                                |
 | 57.x   | 124.0.6-daily.2                 | -                                     | 0.88.0                            | 0.0.13                                |
 | 56.x   | 124.0.6-daily.2                 | -                                     | 0.88.0                            | 0.0.13                                |
 | 55.x   | 124.0.6-daily.1                 | -                                     | 0.84.1                            | 0.0.12                                |

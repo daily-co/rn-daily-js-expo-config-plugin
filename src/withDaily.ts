@@ -10,7 +10,11 @@ const withAppBuildGradleModified: ConfigPlugin<void> = (
 ) => {
   return withAppBuildGradle(config, async file => {
     const modResults = file.modResults;
-    modResults.contents = modResults.contents + '\nandroid.packagingOptions.jniLibs.useLegacyPackaging = true\n';
+    if (!modResults.contents.includes('jniLibs.useLegacyPackaging')) {
+      modResults.contents =
+        modResults.contents +
+        '\nandroid.packaging.jniLibs.useLegacyPackaging = true\n';
+    }
     return file;
   });
 };

@@ -26,7 +26,7 @@
     "preset": "expo-module-scripts"
   },
   "peerDependencies": {
-    "expo": ">=55.0.0 <58.0.0"
+    "expo": ">=55.0.0 <59.0.0"
   },
   "devDependencies": {
     "expo-module-scripts": "^55.0.2",
