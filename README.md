@@ -13,6 +13,7 @@ Ensure you use versions that work together!
 
 | `expo` | `@daily-co/react-native-webrtc` | `@config-plugins/react-native-webrtc` | `@daily-co/react-native-daily-js` | `@daily-co/config-plugin-rn-daily-js` |
 |--------|---------------------------------|---------------------------------------|-----------------------------------|---------------------------------------|
+| 58.x   | 155.0.1-daily.1                 | -                                     | 0.91.0                            | 0.0.14                                |
 | 57.x   | 124.0.6-daily.2                 | -                                     | 0.88.0                            | 0.0.13                                |
 | 56.x   | 124.0.6-daily.2                 | -                                     | 0.88.0                            | 0.0.13                                |
 | 55.x   | 124.0.6-daily.1                 | -                                     | 0.84.1                            | 0.0.12                                |
@@ -31,7 +32,7 @@ Ensure you use versions that work together!
 
 ## Expo installation
 
-> Tested against Expo SDK 47
+> See the [versioning table](#versioning) for the Expo SDK versions this plugin supports.
 > This package cannot be used in the "Expo Go" app because [it requires custom native code](https://docs.expo.io/workflow/customizing/).
 
 ### Install `react-native-daily-js` dependencies
@@ -39,14 +40,18 @@ Ensure you use versions that work together!
 Install the `react-native-daily-js` dependencies as mentioned [here](https://github.com/daily-co/react-native-daily-js#installation).
 
 ```sh
-npm i @daily-co/react-native-daily-js @react-native-async-storage/async-storage@^1.15.7 react-native-background-timer@^2.3.1 expo-random@^13.6.0 react-native-get-random-values@^1.10.0
-npm i --save-exact @daily-co/react-native-webrtc@124.0.6-daily.1
+npx expo install @daily-co/react-native-daily-js @react-native-async-storage/async-storage react-native-get-random-values
+npm i --save-exact @daily-co/react-native-webrtc@155.0.1-daily.1
 ```
 
-### Install Expo config plugins
+> Use the `@daily-co/react-native-webrtc` and `@daily-co/react-native-daily-js` versions listed for your Expo SDK in the [versioning table](#versioning).
+
+> Starting with `@daily-co/react-native-daily-js` 0.91.0, `react-native-background-timer` is no longer needed. If you are upgrading, remove it (`npm uninstall react-native-background-timer`): it is still autolinked when installed, and it does not build with Expo SDK 58 (Android Gradle Plugin 9).
+
+### Install the Expo config plugin
 
 ```sh
-npm i @config-plugins/react-native-webrtc @daily-co/config-plugin-rn-daily-js
+npx expo install @daily-co/config-plugin-rn-daily-js expo-build-properties
 ```
 
 After installing these packages, add the [config plugin](https://docs.expo.io/guides/config-plugins/) to the [`plugins`](https://docs.expo.io/versions/latest/config/app/#plugins) array of your `app.json` or `app.config.js`.
@@ -76,9 +81,6 @@ After installing these packages, add the [config plugin](https://docs.expo.io/gu
         {
           "android": {
             "minSdkVersion": 24
-          },
-          "ios": {
-            "deploymentTarget": "13.0"
           }
         }
       ]
@@ -116,8 +118,16 @@ After installing all the dependencies, rebuild your app as described in the ["Ad
 
 ## Extra customization
 
-The `@config-plugins/react-native-webrtc` provides props for extra customization, for instance, to define the camera and microphone permissions prompt messages.
-See the [plugin API](https://github.com/expo/config-plugins/tree/main/packages/react-native-webrtc) to learn more.
+The plugin accepts these props:
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `enableCamera` | `true` | Adds the camera permissions and the `camera` foreground service type. |
+| `enableMicrophone` | `true` | Adds the microphone permissions and the `microphone` foreground service type. |
+| `enableScreenShare` | `false` | Sets up screen sharing (the iOS broadcast extension and the Android media projection permission). |
+| `cameraPermission` | `"Allow $(PRODUCT_NAME) to access your camera"` | iOS camera permission prompt message. |
+| `microphonePermission` | `"Allow $(PRODUCT_NAME) to access your microphone"` | iOS microphone permission prompt message. |
+| `screenShareExtensionDisplayName` | | Display name of the iOS screen share extension. |
 
 ## Troubleshooting
 
